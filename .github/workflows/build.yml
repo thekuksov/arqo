@@ -1,0 +1,113 @@
+# Builds everything Arqo ships: the unsigned iPhone app and Arqo Setup for Mac and Windows.
+# Run it by hand from the Actions tab; "release" publishes the files.
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release: { type: boolean, default: false, description: "Publish the files as a release" }
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: iPhone app
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - id: build
+        uses: ./.github/actions/build-ipa
+      - run: mv out/Poki-external-unsigned.ipa out/Arqo.ipa && rm -f out/Poki-signing.zip out/SHA256SUMS && rm -rf out/signing
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: out/, if-no-files-found: error }
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: app-log, path: build/*.log, if-no-files-found: ignore }
+      - if: steps.build.outputs.rust-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            native/launcher/target
+          key: ${{ steps.build.outputs.rust-key }}
+      - if: steps.build.outputs.codex-voice-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            build/codex-voice/aarch64-apple-ios/target/aarch64-apple-ios/release/libpoki_codex_voice.a
+            build/codex-voice/aarch64-apple-ios/target/aarch64-apple-ios/release/libpoki_codex_voice.a.sha256
+          key: ${{ steps.build.outputs.codex-voice-key }}
+
+  core-tests:
+    name: Phone core tests
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path native/ios/PokiCore
+
+  setup-mac:
+    name: Arqo Setup (Mac)
+    runs-on: macos-26
+    timeout-minutes: 45
+    env: { MACOSX_DEPLOYMENT_TARGET: "12.0" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for Intel and Apple silicon
+        run: |
+          set -euo pipefail
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          for t in x86_64-apple-darwin aarch64-apple-darwin; do
+            cargo build --release --manifest-path desktop/Cargo.toml -p poki-setup-cli --bin arqo-setup --target "$t"
+          done
+          mkdir -p "out/Arqo Setup"
+          lipo -create desktop/target/*-apple-darwin/release/arqo-setup -output "out/Arqo Setup/arqo-setup"
+          printf '#!/bin/sh\ncd "$(dirname "$0")" && exec ./arqo-setup\n' > "out/Arqo Setup/Arqo Setup.command"
+          chmod +x "out/Arqo Setup/"*
+          codesign --force -s - "out/Arqo Setup/arqo-setup"
+          for a in x86_64 arm64; do xcrun vtool -arch $a -show-build "out/Arqo Setup/arqo-setup"; done
+          "out/Arqo Setup/arqo-setup" --version
+          (cd out && ditto -c -k --keepParent "Arqo Setup" Arqo-Setup-Mac.zip && rm -rf "Arqo Setup")
+      - uses: actions/upload-artifact@v4
+        with: { name: setup-mac, path: out/, if-no-files-found: error }
+
+  setup-windows:
+    name: Arqo Setup (Windows)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --release --manifest-path desktop/Cargo.toml -p poki-setup-cli --bin arqo-setup
+          mkdir -p out && cp desktop/target/release/arqo-setup.exe out/Arqo-Setup-Windows.exe
+          out/Arqo-Setup-Windows.exe --version
+      - uses: actions/upload-artifact@v4
+        with: { name: setup-windows, path: out/, if-no-files-found: error }
+
+  setup-tests:
+    name: Arqo Setup tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: POKI_SETUP_FILE_SECRETS=1 cargo test --manifest-path desktop/Cargo.toml -p poki-setup-core -p poki-setup-cli
+
+  release:
+    if: inputs.release
+    needs: [app, core-tests, setup-mac, setup-windows, setup-tests]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: files, merge-multiple: true }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          v="$(tr -d ' \n' < native/ios-app/VERSION)"
+          (cd files && sha256sum * > SHA256SUMS)
+          gh release create "v$v" files/* --title "Arqo $v" --notes-file docs/release-notes.md --target "$GITHUB_SHA"
