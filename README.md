@@ -30,7 +30,8 @@ Arqo is the hands. The brain is an AI account **you** choose. You can add severa
 | **What you need** | Your ChatGPT account | A key from [openrouter.ai](https://openrouter.ai/keys) |
 | **Which models** | The GPT models your plan allows | GPT, Claude, Gemini, DeepSeek and hundreds more |
 | **What it costs** | Uses your ChatGPT plan's limits | You pay OpenRouter for what you use; some models are free |
-| **Talking out loud** | Yes, with a separate sign-in | Text only |
+| **Talk to it** | Yes | Yes |
+| **Live voice** (like a phone call) | Yes, with a separate sign-in | No |
 
 ### Use your ChatGPT account
 
@@ -51,6 +52,14 @@ For live voice, choose **Other Sign-In Methods › Sign In for Chat and Live Voi
 3. Pick a model.
 
 **Which model should I pick?** One that can **see images**, because Arqo looks at your screen. Claude, GPT and Gemini models are good places to start. Small or free models are cheaper but make more mistakes.
+
+### Talk or type
+
+- **Type** your request, like any chat.
+- **Talk**, with any AI you connected. The iPhone turns your speech into text, Arqo does the job and reads the answer aloud. You take turns, like with a walkie-talkie.
+- **Live voice** feels more like a phone call: quick and natural, with voices from the AI itself. It works with ChatGPT, OpenAI or Gemini, not OpenRouter.
+
+For speech, the iPhone may use Apple's servers if it can't recognise your language by itself.
 
 ### Other choices
 
