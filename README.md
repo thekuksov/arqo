@@ -1,46 +1,68 @@
-<p align="center"><img src="docs/images/poki-app-icon.png" width="120" alt="Arqo's icon: a violet face with one raised eyebrow"></p>
+<p align="center"><img src="docs/images/poki-app-icon.png" width="130" alt="Arqo: a violet face with one raised eyebrow"></p>
 
 <h1 align="center">Arqo</h1>
 
-<p align="center">An AI helper that uses your iPhone for you: it reads the screen, taps, types and scrolls. It shows what it is doing in the Dynamic Island. Free and open source.</p>
+<h3 align="center">Think Skydive, but for your iPhone.</h3>
 
-Arqo is a fork of [Poki](https://github.com/JosssphZhou/poki) and is not made or supported by Poki's authors.
+<p align="center">Tell it what you need. It opens your apps, taps, types and scrolls, and gets it done.<br>Free. No App Store. No jailbreak.</p>
 
-> **Early test version.** Watch it while it works, and keep approvals on.
+---
 
-## What you need
+## What can it do?
 
-- An iPhone with iOS 18 or later
-- A Mac (macOS 12 or later) or a Windows PC, and a cable
-- A free Apple Account
-- An AI account: **ChatGPT** (OpenAI decides which plans work in other apps) or an **OpenRouter** key for any of its models. OpenAI, Anthropic, Gemini and DeepSeek keys work too.
+Just ask, the way you'd ask a friend holding your phone:
 
-No App Store, jailbreak or extra VPN app. If you use a VPN, it can stay on.
+- 💬 *"Text Mom I'm on my way."*
+- 🚕 *"Find me a ride home and show me the price."*
+- 🛒 *"Add milk, eggs and bread to my shopping list."*
+- ⚙️ *"Make the text on my phone bigger."*
+- 🔎 *"Find the cheapest train to Rome on Friday."*
 
-## Install
+While it works, Arqo sits up in the **Dynamic Island** with one eyebrow raised, so you can see what it's doing. It's built to **ask before** things like payments and deleting.
 
-1. Download `Arqo.ipa` and Arqo Setup from [Releases](../../releases/latest).
-2. Install `Arqo.ipa` with a sideloading tool such as [Sideloadly](https://sideloadly.io). It signs the app with your own Apple Account.
-3. On the iPhone, open **Settings › General › VPN & Device Management** and trust your account.
-4. Keep the cable in and open **Arqo Setup**. On a Mac, right-click `Arqo Setup.command` and choose Open. If Developer Mode is off, it turns it on and the iPhone restarts once.
-5. Open Arqo and sign in to ChatGPT or add your OpenRouter key.
+## Which AI does it use?
 
-**Every 7 days:** a free Apple Account signs apps for a week, so install it again the same way. Your chats stay.
+Yours. Pick one:
 
-**After the iPhone restarts:** connect it and open Arqo Setup again. Until then you can chat, but Arqo can't use other apps.
+- **ChatGPT**: sign in with your account. OpenAI decides which plans work in other apps.
+- **OpenRouter**: one key, hundreds of models.
+- Or a key from OpenAI, Anthropic, Gemini or DeepSeek.
 
-## Privacy
+Arqo is free. Your AI provider may charge for its part.
 
-- Your messages, and pictures of the screen while Arqo works, go to the AI provider you pick. There is no Arqo server and no tracking.
-- Your sign-ins and keys stay in the iPhone's Keychain.
-- Arqo does not update or sign itself. Poki's update server and its third-party Apple sign-in helpers are switched off here.
-- Arqo Setup never asks for an Apple Account. It downloads Apple's developer image from a [public GitHub copy](https://github.com/doronz88/DeveloperDiskImage), and Apple signs it for your iPhone.
-- Optional features, such as connectors, contact the services you add yourself.
+## Is it private?
 
-## Build it yourself
+- There is **no Arqo server** and no tracking.
+- While it works, your messages and pictures of your screen go to the AI **you** picked, because it has to see the screen to help.
+- Your sign-ins stay in the iPhone's Keychain.
+- All the code is here for anyone to check.
 
-Fork this repository and run the **Build** workflow from the Actions tab.
+## Get it on your iPhone
 
-## Licence
+> 🚧 **Arqo is brand new.** The first download is being built and will show up under [Releases](../../releases). Expect rough edges, and watch it while it works.
 
-[AGPL-3.0-only](LICENSE), like Poki. The original code is copyright of Poki's authors and contributors; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CHANGES.md](CHANGES.md). Arqo's character and icon are original and drawn by [tools/make-art.mjs](tools/make-art.mjs).
+**You need:** an iPhone with iOS 18 or later, a cable, a free Apple Account, and a Mac (macOS 12 or later) or Windows PC.
+
+1. **Download** `Arqo.ipa` and **Arqo Setup** from [Releases](../../releases).
+2. **Install** `Arqo.ipa` using a free tool such as [Sideloadly](https://sideloadly.io).
+3. **Trust it:** on the iPhone, open **Settings › General › VPN & Device Management** and tap your account.
+4. **Prepare the phone:** keep the cable in and open **Arqo Setup**. On a Mac, right-click `Arqo Setup.command` and choose **Open**. The iPhone may restart once.
+5. **Open Arqo**, sign in to your AI, and ask for something.
+
+## Good to know
+
+**Why do I have to install it again every week?**
+Apple limits apps installed with a free account to 7 days. Install it again the same way.
+
+**I restarted my iPhone and Arqo can't use my apps.**
+Plug it in and open Arqo Setup again. Chat still works in the meantime.
+
+**Do I need a VPN?**
+No. If you already use one, leave it on.
+
+**Is this made by OpenAI or Apple?**
+No. Arqo is an independent project. Skydive and ChatGPT belong to OpenAI.
+
+---
+
+<sub>Free software under the [AGPL-3.0](LICENSE). Arqo builds on open-source work by others; see the [credits](THIRD_PARTY_NOTICES.md) and [what changed](CHANGES.md).</sub>
