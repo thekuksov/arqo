@@ -70,6 +70,7 @@ enum FastVoiceFastPath {
         "请帮我", "請幫我", "麻烦帮我", "麻煩幫我", "帮我", "幫我",
         "麻烦", "麻煩", "给我", "給我", "我要", "我想", "好的", "那个", "那個",
         "请", "請", "嗯", "好", "哎",
+        "hey arqo", "hi arqo", "ok arqo", "okay arqo", "arqo", "hey arko", "ok arko", "arko",
         "hey poki", "ok poki", "okay poki", "poki",
         "please", "okay", "ok", "hey",
     ]

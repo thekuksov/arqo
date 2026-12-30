@@ -1081,7 +1081,7 @@ request_max_retries = 0
                 .expect("start embedded app server");
 
             let sender = client.sender();
-            let instructions = "You are Poki, a voice assistant that operates the user's iPhone with tools.";
+            let instructions = "You are Arqo, a voice assistant that operates the user's iPhone with tools.";
             let empty_schema = json!({
                 "type": "object",
                 "properties": {},

@@ -180,6 +180,21 @@ struct VoiceView: View {
             }
             .buttonStyle(PressedDimStyle())
             .accessibilityIdentifier("voice.actionButton")
+            VoiceRowDivider()
+            NavigationLink {
+                Form { WakePhraseSection() }
+                    .navigationTitle(AppLocalization.text(LocalizedStringResource("Wake Phrase", table: "Entry")))
+                    .settingsPage()
+            } label: {
+                VoiceSettingsRow(title: Text("Wake Phrase", tableName: "Entry"), symbol: "person.wave.2") {
+                    HStack(spacing: 7) {
+                        Text("Hey Arqo", tableName: "Entry")
+                        VoiceChevron()
+                    }
+                }
+            }
+            .buttonStyle(PressedDimStyle())
+            .accessibilityIdentifier("voice.wakePhrase")
         }
     }
 }

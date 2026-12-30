@@ -61,6 +61,18 @@ For live voice, choose **Other Sign-In Methods › Sign In for Chat and Live Voi
 
 For speech, the iPhone may use Apple's servers if it can't recognise your language by itself.
 
+### Start it with "Hey Arqo"
+
+You can wake Arqo with your own phrase, without touching the screen or saying "Hey Siri":
+
+1. On the iPhone, open **Settings › Accessibility › Vocal Shortcuts**.
+2. Tap **Set Up Vocal Shortcuts** (or **Add Action**) and choose **Arqo Voice**.
+3. Type **Hey Arqo**, or any phrase you like, and say it three times.
+
+Now say the phrase and Arqo starts listening. The iPhone itself waits for the phrase, so Arqo doesn't keep the microphone on. If the iPhone is locked, unlock it first.
+
+"Hey Siri, talk to Arqo" is the other way, if Siri is on.
+
 ### Other choices
 
 You can also paste a key from **OpenAI**, **Anthropic (Claude)**, **Google Gemini** or **DeepSeek**, or connect your own AI server with **Custom Endpoint**.

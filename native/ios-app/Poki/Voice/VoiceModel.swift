@@ -5444,7 +5444,7 @@ final class VoiceModel {
             lastDelegationScreen = screenContext
         }
         guard var status = lastDelegationStatus else { return }
-        if let app = parsed.appHeader, !app.isEmpty, !app.lowercased().contains("poki") {
+        if let app = parsed.appHeader, !app.isEmpty, !app.lowercased().contains("poki"), !app.lowercased().contains("arqo") {
             status.foregroundApp = app
         }
         status.lastTool = toolName
@@ -5481,7 +5481,7 @@ final class VoiceModel {
         guard !screen.hasFailureMarker,
               let appHeader = screen.appHeader?.trimmingCharacters(in: .whitespacesAndNewlines),
               !appHeader.isEmpty,
-              !appHeader.lowercased().contains("poki") else {
+              !appHeader.lowercased().contains("poki"), !appHeader.lowercased().contains("arqo") else {
             return nil
         }
         var seen = Set<String>()
