@@ -4,7 +4,7 @@
 
 <h3 align="center">Think Skydive, but for your iPhone.</h3>
 
-<p align="center">Tell it what you need. It opens your apps, taps, types and scrolls, and gets it done.<br>Free. No App Store. No jailbreak.</p>
+<p align="center">Tell it what you need. It opens your apps, taps, types and scrolls, and gets it done.<br>Works with <b>ChatGPT</b>, <b>OpenRouter</b>, Claude, Gemini and more.<br>Free. No App Store. No jailbreak.</p>
 
 ---
 
@@ -20,15 +20,43 @@ Just ask, the way you'd ask a friend holding your phone:
 
 While it works, Arqo sits up in the **Dynamic Island** with one eyebrow raised, so you can see what it's doing. It's built to **ask before** things like payments and deleting.
 
-## Which AI does it use?
+## Bring your own AI: ChatGPT, OpenRouter and more
 
-Yours. Pick one:
+Arqo is the hands. The brain is an AI account **you** choose. You can add several and switch any time in **Settings › Models**.
 
-- **ChatGPT**: sign in with your account. OpenAI decides which plans work in other apps.
-- **OpenRouter**: one key, hundreds of models.
-- Or a key from OpenAI, Anthropic, Gemini or DeepSeek.
+| | **ChatGPT** | **OpenRouter** |
+| --- | --- | --- |
+| **Best for** | You already use ChatGPT | You want to choose from many AIs |
+| **What you need** | Your ChatGPT account | A key from [openrouter.ai](https://openrouter.ai/keys) |
+| **Which models** | The GPT models your plan allows | GPT, Claude, Gemini, DeepSeek and hundreds more |
+| **What it costs** | Uses your ChatGPT plan's limits | You pay OpenRouter for what you use; some models are free |
+| **Talking out loud** | Yes, with a separate sign-in | Text only |
 
-Arqo is free. Your AI provider may charge for its part.
+### Use your ChatGPT account
+
+1. In Arqo, open **Settings › Models › Add Provider › ChatGPT**.
+2. Tap **Continue with ChatGPT** and sign in on OpenAI's own page. Arqo never sees your password.
+3. That's it. Go back and ask for something.
+
+For live voice, choose **Other Sign-In Methods › Sign In for Chat and Live Voice** instead.
+
+**Does ChatGPT Go or Free work?** OpenAI decides that, and we haven't confirmed it yet. If your plan is refused, try the other sign-in method or use OpenRouter.
+
+### Use OpenRouter
+
+[OpenRouter](https://openrouter.ai) is one account that gives you AIs from many companies.
+
+1. Make an account there and create a key on the [Keys page](https://openrouter.ai/keys). It starts with `sk-or-`. Set a spending limit on it if you like.
+2. In Arqo, open **Settings › Models › Add Provider › OpenRouter**, paste the key and tap **Save**.
+3. Pick a model.
+
+**Which model should I pick?** One that can **see images**, because Arqo looks at your screen. Claude, GPT and Gemini models are good places to start. Small or free models are cheaper but make more mistakes.
+
+### Other choices
+
+You can also paste a key from **OpenAI**, **Anthropic (Claude)**, **Google Gemini** or **DeepSeek**, or connect your own AI server with **Custom Endpoint**.
+
+Arqo itself is free and takes no cut.
 
 ## Is it private?
 
@@ -47,7 +75,7 @@ Arqo is free. Your AI provider may charge for its part.
 2. **Install** `Arqo.ipa` using a free tool such as [Sideloadly](https://sideloadly.io).
 3. **Trust it:** on the iPhone, open **Settings › General › VPN & Device Management** and tap your account.
 4. **Prepare the phone:** keep the cable in and open **Arqo Setup**. On a Mac, right-click `Arqo Setup.command` and choose **Open**. The iPhone may restart once.
-5. **Open Arqo**, sign in to your AI, and ask for something.
+5. **Open Arqo**, [connect ChatGPT or OpenRouter](#bring-your-own-ai-chatgpt-openrouter-and-more), and ask for something.
 
 ## Good to know
 
