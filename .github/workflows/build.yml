@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       release: { type: boolean, default: false, description: "Publish the files as a release" }
+      part: { type: choice, default: all, options: [all, app, core-tests, setup-mac, setup-windows, setup-tests], description: "Build one part only" }
 
 permissions:
   contents: read
@@ -13,6 +14,7 @@ permissions:
 jobs:
   app:
     name: iPhone app
+    if: inputs.part == 'all' || inputs.part == 'app'
     runs-on: xcode-27
     timeout-minutes: 120
     steps:
@@ -42,6 +44,7 @@ jobs:
 
   core-tests:
     name: Phone core tests
+    if: inputs.part == 'all' || inputs.part == 'core-tests'
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -50,6 +53,7 @@ jobs:
 
   setup-mac:
     name: Arqo Setup (Mac)
+    if: inputs.part == 'all' || inputs.part == 'setup-mac'
     runs-on: macos-26
     timeout-minutes: 45
     env: { MACOSX_DEPLOYMENT_TARGET: "12.0" }
@@ -75,6 +79,7 @@ jobs:
 
   setup-windows:
     name: Arqo Setup (Windows)
+    if: inputs.part == 'all' || inputs.part == 'setup-windows'
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
@@ -90,10 +95,12 @@ jobs:
 
   setup-tests:
     name: Arqo Setup tests
+    if: inputs.part == 'all' || inputs.part == 'setup-tests'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq libdbus-1-dev pkg-config
       - run: POKI_SETUP_FILE_SECRETS=1 cargo test --manifest-path desktop/Cargo.toml -p poki-setup-core -p poki-setup-cli
 
   release:
