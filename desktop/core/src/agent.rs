@@ -214,7 +214,7 @@ mod tests {
 
     #[test]
     fn prompt_names_the_tool() {
-        assert!(PROMPT.contains("poki-setup next --json"));
+        assert!(PROMPT.contains("https://github.com/thekuksov/arqo"));
         assert!(prompt_for(Some(std::path::Path::new("/x/poki-setup"))).ends_with("\"/x/poki-setup\"\n"));
     }
 

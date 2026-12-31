@@ -101,7 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -yq libdbus-1-dev pkg-config
-      - run: POKI_SETUP_FILE_SECRETS=1 cargo test --manifest-path desktop/Cargo.toml -p poki-setup-core -p poki-setup-cli
+      - run: POKI_SETUP_FILE_SECRETS=1 cargo test --no-fail-fast --manifest-path desktop/Cargo.toml -p poki-setup-core -p poki-setup-cli
 
   release:
     if: inputs.release
